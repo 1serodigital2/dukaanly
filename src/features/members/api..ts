@@ -1,0 +1,28 @@
+import { createClient } from "@/src/lib/supabase/client";
+
+export const inviteMembers = async (invitees, invitedBy, shopId) => {
+  console.log("invitees:", invitees);
+  console.log("invitedBy:", invitedBy);
+  console.log("shopId:", shopId);
+
+  console.log("invitedBy type:", typeof invitedBy);
+  console.log("shopId type:", typeof shopId);
+
+  const supabase = createClient();
+
+  const recordsToInsert = invitees.map((invitee) => ({
+    shop_id: shopId,
+    email: invitee.email,
+    role: invitee.role,
+    invited_by: invitedBy,
+  }));
+
+  const { data, error } = await supabase
+    .from("shop_invitations")
+    .insert(recordsToInsert);
+
+  if (error) {
+    console.error("something went wrong", error);
+  }
+  return data;
+};

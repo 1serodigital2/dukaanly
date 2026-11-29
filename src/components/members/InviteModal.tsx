@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 
 import { Input } from "../form/Input";
+import { useInviteMembers } from "@/src/features/members/queries";
 
-const InviteModal = ({ setShowModal }) => {
+const InviteModal = ({ setShowModal, activeStoreId }) => {
+  console.log("[activeStoreId]", activeStoreId);
+
   const [invites, setInvites] = useState([
     { id: crypto.randomUUID(), email: "", role: "" },
   ]);
@@ -42,9 +45,14 @@ const InviteModal = ({ setShowModal }) => {
     console.log("[removeField] latestInvites", latestInvites);
   };
 
+  const { mutate } = useInviteMembers();
+
   const handleFormSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
     console.log("[handleFormSubmit] invites", invites);
+    console.log("[handleFormSubmit] activeStoreId", activeStoreId);
+
+    mutate(invites, activeStoreId);
   };
 
   return (
@@ -67,7 +75,11 @@ const InviteModal = ({ setShowModal }) => {
         </button>
         <form action="" onSubmit={handleFormSubmit}>
           {invites.map((invite, index) => (
-            <div className="flex gap-2 mb-3" key={invite.id} id={`email_${invite.id}`}>
+            <div
+              className="flex gap-2 mb-3"
+              key={invite.id}
+              id={`email_${invite.id}`}
+            >
               <div className="flex gap-3" id="invite_field">
                 <Input
                   type="text"

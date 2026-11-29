@@ -12,6 +12,8 @@ const StoreMemberPage = () => {
   const { getActiveStoreId } = useShop();
   const activeStoreId = getActiveStoreId();
 
+  console.log("[StoreMemberPage] active store id", activeStoreId);
+
   const { data, isPending, isError, error } = useGetStoreMembers(activeStoreId);
 
   if (isError) {
@@ -34,7 +36,12 @@ const StoreMemberPage = () => {
         Invite Members
       </button>
 
-      {showModal && <InviteModal setShowModal={setShowModal} />}
+      {showModal && (
+        <InviteModal
+          setShowModal={setShowModal}
+          activeStoreId={activeStoreId}
+        />
+      )}
     </div>
   );
 };
