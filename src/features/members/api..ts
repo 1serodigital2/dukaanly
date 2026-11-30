@@ -26,3 +26,15 @@ export const inviteMembers = async (invitees, invitedBy, shopId) => {
   }
   return data;
 };
+
+export const getInvitedMembers = async () => {
+  const supabase = createClient();
+
+  const { data, error } = await supabase.from("shop_invitations").select("*");
+
+  if (error) {
+    console.log("[getInvitedMembers] error", error);
+  }
+
+  return data;
+};

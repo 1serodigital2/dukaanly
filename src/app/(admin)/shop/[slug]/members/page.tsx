@@ -3,8 +3,13 @@
 import { useState } from "react";
 
 import useShop from "@/src/app/hooks/useStore";
-import { useGetStoreMembers } from "@/src/features/members/queries";
+import {
+  useGetInvitedMembers,
+  useGetStoreMembers,
+} from "@/src/features/members/queries";
 import InviteModal from "@/src/components/members/InviteModal";
+import DataTable from "@/src/components/table/DataTable";
+import { invitationColumns } from "@/src/components/members/invitationColumns";
 
 const StoreMemberPage = () => {
   const [showModal, setShowModal] = useState(false);
@@ -22,25 +27,38 @@ const StoreMemberPage = () => {
 
   console.log("[StoreMemberPage] data", data);
 
-  // const handleInviteMemberBtn = () => {
-  //   setShowModal((prevState) => !prevState);
-  // };
+  const {
+    data: invitationData,
+    isPending: invitationIsPending,
+    isError: invitationIsError,
+    error: invitationError,
+  } = useGetInvitedMembers();
+
+  console.log("[Members] invitationError", invitationError);
+  console.log("[Members] invitationData", invitationData);
 
   return (
-    <div className="flex justify-between">
-      <h1>Store member pagdse</h1>
-      <button
-        className="border rounded p-3 cursor-pointer"
-        onClick={() => setShowModal((prevState) => !prevState)}
-      >
-        Invite Members
-      </button>
+    <div>
+      <div className="flex justify-between mb-5">
+        <h1>Store member pagdse</h1>
+        <button
+          className="border rounded p-3 cursor-pointer"
+          onClick={() => setShowModal((prevState) => !prevState)}
+        >
+          Invite Members
+        </button>
 
-      {showModal && (
-        <InviteModal
-          setShowModal={setShowModal}
-          activeStoreId={activeStoreId}
-        />
+        {showModal && (
+          <InviteModal
+            setShowModal={setShowModal}
+            activeStoreId={activeStoreId}
+          />
+        )}
+      </div>
+      {invitationIsPending ? (
+        <p>Fetching data</p>
+      ) : (
+        <DataTable columns={invitationColumns} data={invitationData} />
       )}
     </div>
   );

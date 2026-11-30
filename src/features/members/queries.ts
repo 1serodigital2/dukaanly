@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getStoreMembers } from "./client-api";
-import { inviteMembers } from "./api.";
+import { getInvitedMembers, inviteMembers } from "./api.";
 import { useAuth } from "@/src/context/AuthContext";
 
 export const useGetStoreMembers = (storeId: number) => {
@@ -22,7 +22,7 @@ export const useInviteMembers = () => {
       console.log("[useInviteMembers] invited");
 
       queryClient.invalidateQueries({
-        queryKey: ["invitees"],
+        queryKey: ["invited_members"],
       });
     },
     onError: (error) => {
@@ -31,3 +31,11 @@ export const useInviteMembers = () => {
     },
   });
 };
+
+export const useGetInvitedMembers = () =>{ 
+  return useQuery({
+    queryFn: getInvitedMembers,
+    queryKey: ["invited_members"],
+
+  })
+}
