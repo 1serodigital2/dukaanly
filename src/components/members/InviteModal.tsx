@@ -39,10 +39,6 @@ const InviteModal = ({ setShowModal, activeStoreId }) => {
     if (index === null) return;
     const latestInvites = invites.filter((_, i) => i != index);
     setInvites(latestInvites);
-
-    // const targetRow = document.getElementById(`email_${index}`).style.display = 'none';
-
-    console.log("[removeField] latestInvites", latestInvites);
   };
 
   const { mutate } = useInviteMembers();
@@ -52,7 +48,12 @@ const InviteModal = ({ setShowModal, activeStoreId }) => {
     console.log("[handleFormSubmit] invites", invites);
     console.log("[handleFormSubmit] activeStoreId", activeStoreId);
 
-    mutate(invites, activeStoreId);
+    const storeMembers = {
+      shopId: activeStoreId,
+      invites,
+    };
+
+    mutate(storeMembers);
   };
 
   return (
