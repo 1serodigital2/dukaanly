@@ -5,6 +5,7 @@ import LogoutButton from "../profile/Logout";
 import { getCookie, setCookie } from "@/src/lib/utils/functions";
 
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 
 const Header = () => {
   const router = useRouter();
@@ -20,9 +21,12 @@ const Header = () => {
     // console.log("cookieStoreId", cookieStoreId);
   }, [activeStoreId]);
 
+  const queryClient = useQueryClient();
+
   const handleChange = (value: string) => {
     setActiveStoreId(value);
     setCookie("ActiveStore", value, 30);
+    queryClient.invalidateQueries();
     router.replace("/shop/" + value);
   };
   return (

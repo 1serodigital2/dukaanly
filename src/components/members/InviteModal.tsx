@@ -58,7 +58,7 @@ const InviteModal = ({ setShowModal, activeStoreId }) => {
 
   return (
     <div className="fixed inset-0 flex justify-center items-center`">
-      <div className="border rounded-2xl w-[500px] bg-black p-5  max-h-[90vh] h-[600px]">
+      <div className="border rounded-2xl w-[500px] bg-white p-5  max-h-[90vh] h-[600px]">
         <div className="flex justify-between mb-5">
           <h4>Invite members</h4>
           <div
