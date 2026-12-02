@@ -32,7 +32,7 @@ const StoreMemberPage = () => {
     isPending: invitationIsPending,
     isError: invitationIsError,
     error: invitationError,
-  } = useGetInvitedMembers();
+  } = useGetInvitedMembers(activeStoreId);
 
   console.log("[Members] invitationError", invitationError);
   console.log("[Members] invitationData", invitationData);

@@ -5,7 +5,7 @@ import { useAuth } from "@/src/context/AuthContext";
 
 export const useGetStoreMembers = (storeId: number) => {
   return useQuery({
-    queryFn: getStoreMembers,
+    queryFn: () => getStoreMembers(storeId),
     queryKey: ["members"],
     enabled: !!storeId,
   });
@@ -32,10 +32,9 @@ export const useInviteMembers = () => {
   });
 };
 
-export const useGetInvitedMembers = () =>{ 
+export const useGetInvitedMembers = (activeStoreId: number) =>{ 
   return useQuery({
-    queryFn: getInvitedMembers,
+    queryFn: () => getInvitedMembers(activeStoreId),
     queryKey: ["invited_members"],
-
   })
 }

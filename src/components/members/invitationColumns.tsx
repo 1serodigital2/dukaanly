@@ -28,13 +28,8 @@ export const invitationColumns: ColumnDef<ShopInvitation>[] = [
     header: "Shop ID",
   },
   {
-    accessorKey: "invited_by",
-    header: "Invited By",
-    cell: ({ row }) => (
-      <span className="text-gray-500">
-        {row.original.invited_by.slice(0, 8)}...
-      </span>
-    ),
+    accessorKey: "inviter_email",
+    header: "Inviter Email",
   },
   {
     accessoryKey: "action",
