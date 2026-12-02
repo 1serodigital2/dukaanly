@@ -24,6 +24,11 @@ const StorePage = async ({ params }: PageProps) => {
 
   if (data?.length === 0 || !data) return <p>Data not found</p>;
 
+  console.log(
+  "Resend API Key exists:",
+  !!process.env.RESEND_API_KEY
+);
+
   return (
     <>
       <h1 className="mb-5">Store detail</h1>
