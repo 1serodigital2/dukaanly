@@ -26,6 +26,7 @@ export const sendInvitationEmail = async ({
   });
 
   if (error) {
+    console.error("[Resend Error]", error);
     throw new Error(error.message);
   }
 

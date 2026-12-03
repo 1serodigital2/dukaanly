@@ -44,44 +44,48 @@ const InviteModal = ({ setShowModal, activeStoreId }) => {
   const { mutate } = useInviteMembers();
 
   const handleFormSubmit = async (e: React.SubmitEvent) => {
-    e.preventDefault();
-    console.log("[handleFormSubmit] invites", invites);
-    console.log("[handleFormSubmit] activeStoreId", activeStoreId);
+    try {
+      e.preventDefault();
+      console.log("[handleFormSubmit] invites", invites);
+      console.log("[handleFormSubmit] activeStoreId", activeStoreId);
 
-    const storeMembers = {
-      shopId: activeStoreId,
-      invites,
-    };
+      const storeMembers = {
+        shopId: activeStoreId,
+        invites,
+      };
 
-    mutate(storeMembers);
+      mutate(storeMembers);
 
-    let sent = [];
-    let notSent = [];
+      let sent = [];
+      let notSent = [];
 
-    await Promise.all(
-      storeMembers.invites.map(async (invitee) => {
-        const response = await fetch("/api/invitation/send", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: invitee.email,
-            shopName: "Your Shop",
-            invitationLink: "dummyLink",
-          }),
-        });
+      await Promise.all(
+        storeMembers.invites.map(async (invitee) => {
+          const response = await fetch("/api/invitation/send", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              email: invitee.email,
+              shopName: "Your Shop",
+              invitationLink: "dummyLink",
+            }),
+          });
 
-        const result = await response.json();
-        // console.log("[ResendResponse] result", result);
+          const result = await response.json();
+          console.log("[ResendResponse] result", result);
 
-        if (!response.ok) {
-          throw new Error(result.error);
-        }
+          if (!response.ok) {
+            throw new Error(result.error);
+          }
 
-        return result;
-      }),
-    );
+          return result;
+        }),
+      );
+    } catch (error) {
+      console.error("[handleFormSubmit]", error);
+    }
   };
 
   return (

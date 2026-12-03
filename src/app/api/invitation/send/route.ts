@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 import { sendInvitationEmail } from "@/src/lib/email/email";
 
@@ -5,20 +6,19 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const { email, shopName, invitationLink } = body;
-
-    if (!email || !shopName || !invitationLink) {
-      return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 }
-      );
-    }
+    console.log("[Invitation API] Request received:", {
+      email: body.email,
+      shopName: body.shopName,
+      hasLink: !!body.invitationLink,
+    });
 
     const result = await sendInvitationEmail({
-      email,
-      shopName,
-      invitationLink,
+      email: body.email,
+      shopName: body.shopName,
+      invitationLink: body.invitationLink,
     });
+
+    console.log("[Invitation API] Email sent:", result);
 
     return NextResponse.json({
       success: true,
@@ -26,10 +26,16 @@ export async function POST(request: Request) {
     });
 
   } catch (error) {
-    console.error("[send invitation]", error);
+    console.error("[Invitation API ERROR]", error);
 
     return NextResponse.json(
-      { error: "Failed to send invitation" },
+      {
+        success: false,
+        error:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong",
+      },
       { status: 500 }
     );
   }
