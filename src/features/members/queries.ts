@@ -17,7 +17,7 @@ export const useInviteMembers = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data) => inviteMembers(data.invites, userId, data.shopId),
+    mutationFn: (data) => inviteMembers(data.invites, userId, data.shopId, data.tokenHash),
     onSuccess: () => {
       console.log("[useInviteMembers] invited");
 

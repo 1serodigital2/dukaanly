@@ -1,9 +1,17 @@
+import { randomBytes, createHash } from "crypto";
+
 import { useEffect, useState } from "react";
 
 import { Input } from "../form/Input";
 import { useInviteMembers } from "@/src/features/members/queries";
 
 const InviteModal = ({ setShowModal, activeStoreId }) => {
+  const token = randomBytes(32).toString("hex");
+
+  const tokenHash = createHash("sha256").update(token).digest("hex");
+
+  const invitationUrl = `${process.env.NEXT_PUBLIC_APP_URL}/accept-invitation/${token}`;
+
   console.log("[activeStoreId]", activeStoreId);
 
   const [invites, setInvites] = useState([
@@ -52,6 +60,7 @@ const InviteModal = ({ setShowModal, activeStoreId }) => {
       const storeMembers = {
         shopId: activeStoreId,
         invites,
+        tokenHash,
       };
 
       mutate(storeMembers);

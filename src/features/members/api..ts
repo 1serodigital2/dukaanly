@@ -1,6 +1,6 @@
 import { createClient } from "@/src/lib/supabase/client";
 
-export const inviteMembers = async (invitees, invitedBy, shopId) => {
+export const inviteMembers = async (invitees, invitedBy, shopId, tokenHash) => {
   console.log("invitees:", invitees);
   console.log("invitedBy:", invitedBy);
   console.log("shopId:", shopId);
@@ -15,6 +15,7 @@ export const inviteMembers = async (invitees, invitedBy, shopId) => {
     email: invitee.email,
     role: invitee.role,
     invited_by: invitedBy,
+    token_hash: tokenHash
   }));
 
   const { data, error } = await supabase
