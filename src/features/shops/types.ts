@@ -26,6 +26,7 @@ export interface ShopCardData {
   phone: string;
   email: string;
   name: string;
+  slug: string;
 }
 
 export interface ShopCardProps {

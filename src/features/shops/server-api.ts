@@ -25,6 +25,6 @@ export const getStores = async () => {
   if (shopError) {
     console.error("[getStores] error", error);
   }
-  console.log("[Shoppage] shop data", data);
+  // console.log("[Shoppage] shop data", data);
   return data;
 };

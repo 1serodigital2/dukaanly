@@ -8,6 +8,7 @@ import { EllipsisVertical } from "lucide-react";
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { setCookie } from "@/src/lib/utils/functions";
+import useShop from "@/src/app/hooks/useStore";
 
 const ShopList = ({ data }: ShopCardProps) => {
   const router = useRouter();
@@ -52,6 +53,12 @@ const ShopList = ({ data }: ShopCardProps) => {
     }
   };
 
+  const { setActiveStore } = useShop();
+
+  const handleStoreClick = (shopData) => {
+    setActiveStore(shopData);
+  };
+
   return (
     <div className="grid grid-cols-5 gap-4">
       {isError && <p>{error.message}</p>}
@@ -62,7 +69,8 @@ const ShopList = ({ data }: ShopCardProps) => {
           key={store.id}
           onClick={(e) => {
             e.preventDefault();
-            setCookie("ActiveStore", store.id, 30);
+            handleStoreClick({ shopId: store.id, storeSlug: store.slug });
+            // setCookie("ActiveStore", store.id, 30);
             const storeSlug = `/shop/${store.id}`;
             router.push(storeSlug);
           }}

@@ -8,15 +8,28 @@ import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 
 const Header = () => {
+  const [activeStore, setActiveStoreData] = useState(null);
+
+  const { getAllStores, getActiveStore } = useShop();
+
+  if (getActiveStore() != "{}" && !activeStore)
+    setActiveStoreData(getActiveStore());
+
+  console.log("[activeStoreData]", activeStore);
+
   const router = useRouter();
-  const { getAllStores } = useShop();
   const { error, stores, setLoading, setError, loading } = getAllStores();
 
-  const [activeStoreId, setActiveStoreId] = useState("");
+  if(!loading){
+    console.log("[stores]", stores);
+    
+  }
+
+  const [activeStoreId, setActiveStore] = useState("");
 
   useEffect(() => {
     const cookieStoreId = getCookie("ActiveStore");
-    if (cookieStoreId) setActiveStoreId(cookieStoreId);
+    if (cookieStoreId) setActiveStore(cookieStoreId);
 
     // console.log("cookieStoreId", cookieStoreId);
   }, [activeStoreId]);
@@ -24,7 +37,16 @@ const Header = () => {
   const queryClient = useQueryClient();
 
   const handleChange = (value: string) => {
-    setActiveStoreId(value);
+    if (stores) {
+      const selectedStore = stores.find((store) => {
+        return store.id == value;
+      });
+
+      console.log("[selectedStore]", selectedStore);
+    }
+
+    setActiveStore(value);
+    // setActiveStore(value);
     setCookie("ActiveStore", value, 30);
     queryClient.invalidateQueries();
     router.replace("/shop/" + value);

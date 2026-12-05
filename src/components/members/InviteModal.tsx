@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { Input } from "../form/Input";
 import { useInviteMembers } from "@/src/features/members/queries";
+import useShop from "@/src/app/hooks/useStore";
 
 const InviteModal = ({ setShowModal, activeStoreId }) => {
   const token = randomBytes(32).toString("hex");
@@ -51,6 +52,8 @@ const InviteModal = ({ setShowModal, activeStoreId }) => {
 
   const { mutate } = useInviteMembers();
 
+  const { getStoreSlug } = useShop();
+
   const handleFormSubmit = async (e: React.SubmitEvent) => {
     try {
       e.preventDefault();
@@ -77,8 +80,8 @@ const InviteModal = ({ setShowModal, activeStoreId }) => {
             },
             body: JSON.stringify({
               email: invitee.email,
-              shopName: "Your Shop",
-              invitationLink: "dummyLink",
+              shopName: getStoreSlug(),
+              invitationLink: invitationUrl,
             }),
           });
 

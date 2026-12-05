@@ -17,17 +17,17 @@ const StorePage = async ({ params }: PageProps) => {
     .eq("id", slug);
 
   if (error) {
-    console.error("something went wrong", error);
+    console.error("[StorePage] Error while fetching stores detail", error);
   }
 
   console.log("[StorePage] data", data);
 
   if (data?.length === 0 || !data) return <p>Data not found</p>;
 
-  console.log(
-  "Resend API Key exists:",
-  !!process.env.RESEND_API_KEY
-);
+//   console.log(
+//   "Resend API Key exists:",
+//   !!process.env.RESEND_API_KEY
+// );
 
   return (
     <>
