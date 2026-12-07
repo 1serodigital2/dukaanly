@@ -46,7 +46,9 @@ const useShop = () => {
     return storeSlug != "{}" ? storeSlug.slug : storeSlug;
   };
 
-  const setActiveStore = (shopData: number) => {
+  const setActiveStore = (shopData: string) => {
+    console.log("[setActiveStore] t", shopData);
+
     localStorage.setItem("ActiveStore", JSON.stringify(shopData));
     // setCookie("ActiveStore", shopData, 30);
   };

@@ -1,4 +1,5 @@
-import { createClient } from "@/src/lib/supabase/server";
+// import ActiveStoreSync from "@/src/components/shops/ActiveStoreSync";
+import { getStore } from "@/src/features/shops/server-api";
 import Link from "next/link";
 
 interface PageProps {
@@ -7,30 +8,26 @@ interface PageProps {
 const StorePage = async ({ params }: PageProps) => {
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
-  console.log("[StorePage]", slug);
 
-  const supabase = createClient();
+  console.log("[StorePage] slug", slug);
 
-  const { data, error } = await (await supabase)
-    .from("shops")
-    .select("*")
-    .eq("id", slug);
-
-  if (error) {
-    console.error("[StorePage] Error while fetching stores detail", error);
-  }
+  const data = await getStore(slug);
 
   console.log("[StorePage] data", data);
 
   if (data?.length === 0 || !data) return <p>Data not found</p>;
 
-//   console.log(
-//   "Resend API Key exists:",
-//   !!process.env.RESEND_API_KEY
-// );
+  // const { setActiveStore } = useShop();
+
+  // setActiveStore({ shopId: data.id, storeSlug: data.slug });
+  //   console.log(
+  //   "Resend API Key exists:",
+  //   !!process.env.RESEND_API_KEY
+  // );
 
   return (
     <>
+      {/* <ActiveStoreSync storeId={data.id} storeSlug={data.slug} /> */}
       <h1 className="mb-5">Store detail</h1>
       <div className="border rounded-xl p-6 relative">
         <Link href={`${slug}/edit`}>Edit</Link>
@@ -50,23 +47,23 @@ const StorePage = async ({ params }: PageProps) => {
           <div>
             <small>Shop name</small>
           </div>
-          <div className="mb-4">{data[0].name}</div>
+          <div className="mb-4">{data.name}</div>
           <div>
             <small>email</small>
           </div>
-          <div className="mb-4">{data[0].email}</div>
+          <div className="mb-4">{data.email}</div>
           <div>
             <small>Phone</small>
           </div>
-          <div className="mb-4">{data[0].phone}</div>
+          <div className="mb-4">{data.phone}</div>
           <div>
             <small>Shop slug</small>
           </div>
-          <div className="mb-4">{data[0].slug}</div>
+          <div className="mb-4">{data.slug}</div>
           <div>
             <small>Shop address</small>
           </div>
-          <div className="mb-4">{data[0].address}</div>
+          <div className="mb-4">{data.address}</div>
         </div>
       </div>
     </>

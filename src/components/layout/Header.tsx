@@ -1,56 +1,68 @@
+
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useState } from "react";
 import useShop from "@/src/app/hooks/useStore";
 import LogoutButton from "../profile/Logout";
-import { getCookie, setCookie } from "@/src/lib/utils/functions";
-
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 
+interface ActiveStore {
+  shopId: number;
+  storeSlug: string;
+}
+
 const Header = () => {
-  const [activeStore, setActiveStoreData] = useState(null);
+  const {
+    getAllStores,
+    getActiveStore,
+    setActiveStore,
+  } = useShop();
 
-  const { getAllStores, getActiveStore } = useShop();
+  const { stores, error, loading } = getAllStores();
 
-  if (getActiveStore() != "{}" && !activeStore)
-    setActiveStoreData(getActiveStore());
-
-  console.log("[activeStoreData]", activeStore);
+  const [activeStoreData, setActiveStoreData] =
+    useState<ActiveStore | null>(null);
 
   const router = useRouter();
-  const { error, stores, setLoading, setError, loading } = getAllStores();
-
-  if(!loading){
-    console.log("[stores]", stores);
-    
-  }
-
-  const [activeStoreId, setActiveStore] = useState("");
-
-  useEffect(() => {
-    const cookieStoreId = getCookie("ActiveStore");
-    if (cookieStoreId) setActiveStore(cookieStoreId);
-
-    // console.log("cookieStoreId", cookieStoreId);
-  }, [activeStoreId]);
-
   const queryClient = useQueryClient();
 
-  const handleChange = (value: string) => {
-    if (stores) {
-      const selectedStore = stores.find((store) => {
-        return store.id == value;
-      });
+  // Read localStorage after component mounts
+  useEffect(() => {
+    const storedStore = getActiveStore();
 
-      console.log("[selectedStore]", selectedStore);
+    if (storedStore?.shopId) {
+      setActiveStoreData(storedStore);
     }
+  }, []);
 
-    setActiveStore(value);
-    // setActiveStore(value);
-    setCookie("ActiveStore", value, 30);
+  const handleChange = (value: string) => {
+    if (!stores) return;
+
+    const selectedStore = stores.find(
+      (store) => String(store.id) === value
+    );
+
+    if (!selectedStore) return;
+
+    const newShopData: ActiveStore = {
+      shopId: selectedStore.id,
+      storeSlug: selectedStore.slug,
+    };
+
+    // Update React state
+    setActiveStoreData(newShopData);
+
+    // Update localStorage
+    setActiveStore(newShopData);
+
+    // Invalidate queries if shop-related data has changed
     queryClient.invalidateQueries();
-    router.replace("/shop/" + value);
+
+    // Navigate using actual slug
+    router.replace(`/shop/${selectedStore.shopId}`);
   };
+
   return (
     <>
       <header className="flex justify-between px-5 py-3 border-b">
@@ -59,9 +71,14 @@ const Header = () => {
             <select
               name="activeStore"
               id="activeStore"
-              value={activeStoreId}
+              value={activeStoreData?.shopId ?? ""}
               onChange={(e) => handleChange(e.target.value)}
+              disabled={loading}
             >
+              <option value="" disabled>
+                Select shop
+              </option>
+
               {stores.map((store) => (
                 <option key={store.id} value={store.id}>
                   {store.name}
@@ -70,8 +87,10 @@ const Header = () => {
             </select>
           )}
         </div>
+
         <LogoutButton />
       </header>
+
       {error && <p>{error}</p>}
     </>
   );

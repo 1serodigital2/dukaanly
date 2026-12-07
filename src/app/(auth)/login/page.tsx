@@ -40,7 +40,7 @@ const LoginPage = () => {
       return;
     }
 
-    console.log("[handleFormSubmit] login redirection", "shop");
+    // console.log("[handleFormSubmit] login redirection", "shop");
 
     router.replace("/shop/");
     router.refresh();
@@ -53,8 +53,6 @@ const LoginPage = () => {
         [name]: value,
       };
     });
-
-    console.log("inputValues", inputValues);
   };
 
   return (
