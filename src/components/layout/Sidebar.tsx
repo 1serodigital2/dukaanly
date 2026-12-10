@@ -24,6 +24,12 @@ const Sidebar = () => {
           <Link href={`/shop/${activeStoreId}/members`}>Members</Link>
         </li>
         <li>
+          <Link href="#">Products</Link>
+          <ul className="pl-3">
+            <li><Link href={`/shop/${activeStoreId}/product-categories`}>Product categories</Link></li>
+          </ul>
+        </li>
+        <li>
           <Link href="#">Dashboard</Link>
         </li>
         <li>
